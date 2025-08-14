@@ -1,0 +1,384 @@
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Page header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-white">Systems</h1>
+            <p class="text-neutral-400 text-sm">Technical infrastructure and system monitoring</p>
+        </div>
+        <div class="flex space-x-3">
+            <button class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition-colors text-sm font-medium">
+                SYSTEM SCAN
+            </button>
+            <button class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white rounded-md transition-colors text-sm font-medium">
+                MAINTENANCE
+            </button>
+        </div>
+    </div>
+
+    <!-- System Overview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- System Status Overview -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">SYSTEM STATUS OVERVIEW</h3>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">PRIMARY NETWORK</div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-lg font-bold">{{.SystemStatus.Network}}</span>
+                                <span class="status-dot status-online"></span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">All nodes operational</div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">DATABASE STATUS</div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-lg font-bold">{{.SystemStatus.Database}}</span>
+                                <span class="status-dot status-secure"></span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">Encryption active</div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">ENCRYPTION LAYER</div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-lg font-bold">{{.SystemStatus.Encryption}}</span>
+                                <span class="status-dot status-online"></span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">AES-256 active</div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">SYSTEM UPTIME</div>
+                            <div class="text-white text-2xl font-bold font-mono">{{.SystemStatus.Uptime}}</div>
+                            <div class="text-neutral-400 text-sm">Last restart: 72h ago</div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">CPU USAGE</div>
+                            <div class="text-white text-2xl font-bold font-mono">47%</div>
+                            <div class="w-full bg-neutral-700 rounded-full h-2 mt-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 47%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">MEMORY USAGE</div>
+                            <div class="text-white text-2xl font-bold font-mono">63%</div>
+                            <div class="w-full bg-neutral-700 rounded-full h-2 mt-2">
+                                <div class="bg-yellow-500 h-2 rounded-full" style="width: 63%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">QUICK ACTIONS</h3>
+                </div>
+                <div class="space-y-3">
+                    <button class="w-full px-4 py-3 bg-green-500 hover:bg-green-600 text-white rounded-md transition-colors text-sm font-medium">
+                        RESTART SERVICES
+                    </button>
+                    <button class="w-full px-4 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-md transition-colors text-sm font-medium">
+                        BACKUP DATA
+                    </button>
+                    <button class="w-full px-4 py-3 bg-yellow-500 hover:bg-yellow-600 text-white rounded-md transition-colors text-sm font-medium">
+                        RUN DIAGNOSTICS
+                    </button>
+                    <button class="w-full px-4 py-3 bg-neutral-700 hover:bg-neutral-600 text-white rounded-md transition-colors text-sm font-medium">
+                        VIEW LOGS
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Topology -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">NETWORK TOPOLOGY</h3>
+                </div>
+                <div class="relative h-64 bg-neutral-800 rounded-md overflow-hidden">
+                    <!-- Grid overlay -->
+                    <div class="absolute inset-0 grid grid-cols-12 grid-rows-8 opacity-20">
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                    </div>
+                    
+                    <!-- Central server -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+                        <span class="text-black text-xs font-bold">MAIN</span>
+                    </div>
+                    
+                    <!-- Network nodes -->
+                    <div class="absolute top-4 left-4 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                        <span class="text-black text-xs font-bold">DB</span>
+                    </div>
+                    <div class="absolute top-4 right-4 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                        <span class="text-black text-xs font-bold">WEB</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                        <span class="text-black text-xs font-bold">API</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                        <span class="text-black text-xs font-bold">WS</span>
+                    </div>
+                    
+                    <!-- Connection lines -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="50" y1="50" x2="20" y2="20" stroke="#10b981" stroke-width="2"/>
+                        <line x1="50" y1="50" x2="80" y2="20" stroke="#10b981" stroke-width="2"/>
+                        <line x1="50" y1="50" x2="20" y2="80" stroke="#10b981" stroke-width="2"/>
+                        <line x1="50" y1="50" x2="80" y2="80" stroke="#10b981" stroke-width="2"/>
+                    </svg>
+                    
+                    <!-- Legend -->
+                    <div class="absolute bottom-2 left-2 text-xs text-neutral-400">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1">
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                <span>Online</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+                                <span>Main Server</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Metrics -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">SYSTEM METRICS</h3>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs text-neutral-400 mb-1">
+                            <span>Network Latency</span>
+                            <span>12ms</span>
+                        </div>
+                        <div class="w-full bg-neutral-700 rounded-full h-1">
+                            <div class="bg-green-500 h-1 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs text-neutral-400 mb-1">
+                            <span>Disk I/O</span>
+                            <span>2.3GB/s</span>
+                        </div>
+                        <div class="w-full bg-neutral-700 rounded-full h-1">
+                            <div class="bg-blue-500 h-1 rounded-full" style="width: 67%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs text-neutral-400 mb-1">
+                            <span>Memory Usage</span>
+                            <span>63%</span>
+                        </div>
+                        <div class="w-full bg-neutral-700 rounded-full h-1">
+                            <div class="bg-yellow-500 h-1 rounded-full" style="width: 63%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs text-neutral-400 mb-1">
+                            <span>CPU Load</span>
+                            <span>47%</span>
+                        </div>
+                        <div class="w-full bg-neutral-700 rounded-full h-1">
+                            <div class="bg-green-500 h-1 rounded-full" style="width: 47%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Status -->
+        <div class="lg:col-span-12">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">SERVICE STATUS</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white text-sm font-medium">Web Server</span>
+                            <span class="status-dot status-online"></span>
+                        </div>
+                        <div class="text-neutral-400 text-xs">Port 8080</div>
+                        <div class="text-green-500 text-xs mt-1">Running</div>
+                    </div>
+                    
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white text-sm font-medium">Database</span>
+                            <span class="status-dot status-secure"></span>
+                        </div>
+                        <div class="text-neutral-400 text-xs">Port 5432</div>
+                        <div class="text-green-500 text-xs mt-1">Connected</div>
+                    </div>
+                    
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white text-sm font-medium">WebSocket</span>
+                            <span class="status-dot status-online"></span>
+                        </div>
+                        <div class="text-neutral-400 text-xs">Port 8080/ws</div>
+                        <div class="text-green-500 text-xs mt-1">Active</div>
+                    </div>
+                    
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-white text-sm font-medium">File Server</span>
+                            <span class="status-dot status-online"></span>
+                        </div>
+                        <div class="text-neutral-400 text-xs">Port 8080/static</div>
+                        <div class="text-green-500 text-xs mt-1">Serving</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Logs -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">SYSTEM LOGS</h3>
+                </div>
+                <div class="space-y-3 max-h-64 overflow-y-auto">
+                    <div class="flex items-start space-x-3 p-2 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">SYSTEM</span>
+                                <span class="text-neutral-500 text-xs">15/12/2024 14:30:15</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">WebSocket connection established from client 192.168.1.100</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-2 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">DATABASE</span>
+                                <span class="text-neutral-500 text-xs">15/12/2024 14:29:42</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">Query executed successfully: SELECT * FROM agents WHERE status = 'active'</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-2 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">WEB</span>
+                                <span class="text-neutral-500 text-xs">15/12/2024 14:28:30</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">HTTP request processed: GET /api/agents (200 OK)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-2 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">SECURITY</span>
+                                <span class="text-neutral-500 text-xs">15/12/2024 14:27:15</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">Failed login attempt from IP 203.0.113.45 (blocked)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-2 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">SYSTEM</span>
+                                <span class="text-neutral-500 text-xs">15/12/2024 14:26:00</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm">System health check completed. All services operational.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Status -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">SECURITY STATUS</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Firewall</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">Active</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Intrusion Detection</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">Monitoring</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">SSL/TLS</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-secure"></span>
+                            <span class="text-white text-sm">Enabled</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Access Control</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">Active</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-neutral-700">
+                    <div class="text-neutral-400 text-xs mb-2">SECURITY ALERTS</div>
+                    <div class="space-y-2">
+                        <div class="text-yellow-500 text-xs">• 1 failed login attempt (blocked)</div>
+                        <div class="text-green-500 text-xs">• All security systems operational</div>
+                        <div class="text-green-500 text-xs">• No active threats detected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

@@ -1,0 +1,264 @@
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Page header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-white">Agent Network</h1>
+            <p class="text-neutral-400 text-sm">Operational agents and network topology</p>
+        </div>
+        <div class="flex space-x-3">
+            <button class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition-colors text-sm font-medium">
+                DEPLOY AGENT
+            </button>
+            <button class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white rounded-md transition-colors text-sm font-medium">
+                NETWORK SCAN
+            </button>
+        </div>
+    </div>
+
+    <!-- Network Overview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Network Status -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">NETWORK STATUS</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Total Agents</span>
+                        <span class="text-2xl font-bold text-white font-mono">{{len .Agents}}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Active</span>
+                        <span class="text-2xl font-bold text-green-500 font-mono">{{range $count := 0}}{{range .Agents}}{{if eq .Status "active"}}{{$count = add $count 1}}{{end}}{{end}}{{$count}}{{end}}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Standby</span>
+                        <span class="text-2xl font-bold text-yellow-500 font-mono">{{range $count := 0}}{{range .Agents}}{{if eq .Status "standby"}}{{$count = add $count 1}}{{end}}{{end}}{{$count}}{{end}}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Compromised</span>
+                        <span class="text-2xl font-bold text-red-500 font-mono">{{range $count := 0}}{{range .Agents}}{{if eq .Status "compromised"}}{{$count = add $count 1}}{{end}}{{end}}{{$count}}{{end}}</span>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-neutral-700">
+                    <div class="text-neutral-400 text-xs mb-2">NETWORK HEALTH</div>
+                    <div class="w-full bg-neutral-700 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <div class="text-green-500 text-xs mt-1">75% OPTIMAL</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Topology -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">NETWORK TOPOLOGY</h3>
+                </div>
+                <div class="relative h-64 bg-neutral-800 rounded-md overflow-hidden">
+                    <!-- Central hub -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+                        <span class="text-black text-xs font-bold">HUB</span>
+                    </div>
+                    
+                    <!-- Agent nodes -->
+                    {{range $index, $agent := .Agents}}
+                    <div class="absolute w-4 h-4 rounded-full {{if eq .Status "active"}}bg-green-500{{else if eq .Status "standby"}}bg-yellow-500{{else}}bg-red-500{{end}}" 
+                         style="top: {{if eq $index 0}}20%{{else if eq $index 1}}20%{{else if eq $index 2}}80%{{else}}80%{{end}}; left: {{if eq $index 0}}20%{{else if eq $index 1}}80%{{else if eq $index 2}}20%{{else}}80%{{end}}; transform: translate(-50%, -50%);">
+                    </div>
+                    <div class="absolute text-xs text-neutral-400 font-mono" 
+                         style="top: {{if eq $index 0}}25%{{else if eq $index 1}}25%{{else if eq $index 2}}85%{{else}}85%{{end}}; left: {{if eq $index 0}}25%{{else if eq $index 1}}85%{{else if eq $index 2}}25%{{else}}85%{{end}};">
+                        {{.ID}}
+                    </div>
+                    <!-- Connection line -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="50" y1="50" x2="{{if eq $index 0}}20{{else if eq $index 1}}80{{else if eq $index 2}}20{{else}}80{{end}}" y2="{{if eq $index 0}}20{{else if eq $index 1}}20{{else if eq $index 2}}80{{else}}80{{end}}" 
+                              stroke="{{if eq .Status "active"}}#10b981{{else if eq .Status "standby"}}#f59e0b{{else}}#ef4444{{end}}" 
+                              stroke-width="1" 
+                              stroke-dasharray="{{if eq .Status "active"}}none{{else}}3,3{{end}}"/>
+                    </svg>
+                    {{end}}
+                    
+                    <!-- Legend -->
+                    <div class="absolute bottom-2 left-2 text-xs text-neutral-400">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1">
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                <span>Active</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                                <span>Standby</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                                <span>Compromised</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Details -->
+        <div class="lg:col-span-12">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">AGENT DETAILS</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {{range .Agents}}
+                    <div class="bg-neutral-800 p-4 rounded-md hover:bg-neutral-700 transition-colors">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <span class="status-dot status-{{.Status}}"></span>
+                                <span class="text-white font-mono text-sm">{{.ID}}</span>
+                            </div>
+                            <div class="text-xs px-2 py-1 rounded {{if eq .Status "active"}}bg-green-500 text-black{{else if eq .Status "standby"}}bg-yellow-500 text-black{{else}}bg-red-500 text-white{{end}} font-bold">
+                                {{if eq .Status "active"}}Active{{else if eq .Status "standby"}}Standby{{else}}Compromised{{end}}
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div>
+                                <div class="text-neutral-400 text-xs">CODE NAME</div>
+                                <div class="text-white text-sm font-medium">{{.CodeName}}</div>
+                            </div>
+                            <div>
+                                <div class="text-neutral-400 text-xs">LOCATION</div>
+                                <div class="text-white text-sm">{{.Location}}</div>
+                            </div>
+                            <div>
+                                <div class="text-neutral-400 text-xs">LAST SEEN</div>
+                                <div class="text-white text-sm font-mono">15/12/2024 14:30</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 pt-3 border-t border-neutral-600">
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white text-xs rounded transition-colors">
+                                    COMM
+                                </button>
+                                <button class="flex-1 px-2 py-1 bg-neutral-700 hover:bg-neutral-600 text-white text-xs rounded transition-colors">
+                                    LOCATE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+
+        <!-- Communication Logs -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">COMMUNICATION LOGS</h3>
+                </div>
+                <div class="space-y-3 max-h-64 overflow-y-auto">
+                    <div class="flex items-start space-x-3 p-3 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">G-078W → HUB</span>
+                                <span class="text-neutral-500 text-xs">14:30:15</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm mt-1">Status update: Target acquired. Moving to extraction point.</div>
+                            <div class="text-neutral-500 text-xs mt-1">Encrypted: AES-256 | Signal: Strong</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-3 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">G-080Y → HUB</span>
+                                <span class="text-neutral-500 text-xs">14:29:42</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm mt-1">Cover fire provided. Hostiles neutralized. Area secure.</div>
+                            <div class="text-neutral-500 text-xs mt-1">Encrypted: AES-256 | Signal: Strong</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-3 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">G-079X → HUB</span>
+                                <span class="text-neutral-500 text-xs">14:28:30</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm mt-1">Standby position maintained. Awaiting further orders.</div>
+                            <div class="text-neutral-500 text-xs mt-1">Encrypted: AES-256 | Signal: Medium</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3 p-3 bg-neutral-800 rounded-md">
+                        <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-mono">G-081Z → HUB</span>
+                                <span class="text-neutral-500 text-xs">14:25:18</span>
+                            </div>
+                            <div class="text-neutral-400 text-sm mt-1">WARNING: System breach detected. Immediate extraction required.</div>
+                            <div class="text-neutral-500 text-xs mt-1">Encrypted: AES-256 | Signal: Weak</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Security -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">NETWORK SECURITY</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Encryption</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">AES-256</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Firewall</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">Active</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Intrusion Detection</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">Monitoring</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">VPN Tunnels</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">4 Active</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-neutral-700">
+                    <div class="text-neutral-400 text-xs mb-2">SECURITY ALERTS</div>
+                    <div class="space-y-2">
+                        <div class="text-yellow-500 text-xs">• Unusual activity detected in Sector Delta</div>
+                        <div class="text-green-500 text-xs">• All encryption protocols verified</div>
+                        <div class="text-green-500 text-xs">• Network integrity maintained</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

@@ -1,0 +1,263 @@
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Page header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-white">Command Center</h1>
+            <p class="text-neutral-400 text-sm">Mission control and strategic operations overview</p>
+        </div>
+        <div class="flex space-x-3">
+            <button class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition-colors text-sm font-medium">
+                LAUNCH MISSION
+            </button>
+            <button class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white rounded-md transition-colors text-sm font-medium">
+                EMERGENCY PROTOCOL
+            </button>
+        </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Mission Control Panel -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">MISSION CONTROL PANEL</h3>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">CURRENT PHASE</div>
+                            <div class="text-white text-lg font-bold">EXECUTION</div>
+                            <div class="text-orange-500 text-sm">Phase 3 of 5</div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">MISSION OBJECTIVE</div>
+                            <div class="text-white text-sm">Secure and extract high-value target from Sector Gamma</div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">TIME REMAINING</div>
+                            <div class="text-white text-2xl font-bold font-mono">02:47:33</div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">SUCCESS PROBABILITY</div>
+                            <div class="text-white text-2xl font-bold font-mono">{{.MissionData.SuccessRate}}%</div>
+                            <div class="w-full bg-neutral-700 rounded-full h-2 mt-2">
+                                <div class="bg-orange-500 h-2 rounded-full" style="width: {{.MissionData.SuccessRate}}%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">RISK ASSESSMENT</div>
+                            <div class="text-yellow-500 text-lg font-bold">{{.MissionData.RiskLevel}}</div>
+                            <div class="text-neutral-400 text-xs">Multiple hostiles detected</div>
+                        </div>
+                        <div class="bg-neutral-800 p-4 rounded-md">
+                            <div class="text-neutral-400 text-xs mb-2">RESOURCE STATUS</div>
+                            <div class="text-white text-sm">Ammo: 87% | Med: 92% | Comms: 100%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status Overview -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">SYSTEM STATUS</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Primary Network</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">{{.SystemStatus.Network}}</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Command Database</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-secure"></span>
+                            <span class="text-white text-sm">{{.SystemStatus.Database}}</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Encryption Layer</span>
+                        <div class="flex items-center">
+                            <span class="status-dot status-online"></span>
+                            <span class="text-white text-sm">{{.SystemStatus.Encryption}}</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-400 text-sm">Uptime</span>
+                        <span class="text-white text-sm font-mono">{{.SystemStatus.Uptime}}</span>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-neutral-700">
+                    <div class="text-neutral-400 text-xs mb-2">EMERGENCY CONTACTS</div>
+                    <div class="space-y-2">
+                        <div class="text-white text-sm font-mono">DIRECTOR: ALPHA-1</div>
+                        <div class="text-white text-sm font-mono">SECURITY: BRAVO-2</div>
+                        <div class="text-white text-sm font-mono">MEDICAL: CHARLIE-3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Mission Feed -->
+        <div class="lg:col-span-12">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">REAL-TIME MISSION FEED</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-neutral-400 text-xs">AGENT G-078W</span>
+                            <span class="status-dot status-active"></span>
+                        </div>
+                        <div class="text-white text-sm">Target acquired. Moving to extraction point.</div>
+                        <div class="text-neutral-500 text-xs mt-2">2 minutes ago</div>
+                    </div>
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-neutral-400 text-xs">AGENT G-080Y</span>
+                            <span class="status-dot status-active"></span>
+                        </div>
+                        <div class="text-white text-sm">Providing cover fire. Hostiles neutralized.</div>
+                        <div class="text-neutral-500 text-xs mt-2">1 minute ago</div>
+                    </div>
+                    <div class="bg-neutral-800 p-4 rounded-md">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-neutral-400 text-xs">COMMAND</span>
+                            <span class="status-dot status-online"></span>
+                        </div>
+                        <div class="text-white text-sm">Extraction team en route. ETA: 5 minutes.</div>
+                        <div class="text-neutral-500 text-xs mt-2">Just now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategic Map -->
+        <div class="lg:col-span-8">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">STRATEGIC MAP</h3>
+                </div>
+                <div class="relative h-64 bg-neutral-800 rounded-md overflow-hidden">
+                    <!-- Grid overlay -->
+                    <div class="absolute inset-0 grid grid-cols-12 grid-rows-8 opacity-20">
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-r border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                        <div class="border-b border-neutral-600"></div>
+                    </div>
+                    
+                    <!-- Sector markers -->
+                    <div class="absolute top-4 left-4 w-3 h-3 bg-orange-500 rounded-full"></div>
+                    <div class="absolute top-4 left-4 text-orange-500 text-xs font-mono">A</div>
+                    
+                    <div class="absolute top-4 right-4 w-3 h-3 bg-blue-500 rounded-full"></div>
+                    <div class="absolute top-4 right-4 text-blue-500 text-xs font-mono">B</div>
+                    
+                    <div class="absolute bottom-4 left-4 w-3 h-3 bg-green-500 rounded-full"></div>
+                    <div class="absolute bottom-4 left-4 text-green-500 text-xs font-mono">G</div>
+                    
+                    <div class="absolute bottom-4 right-4 w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div class="absolute bottom-4 right-4 text-red-500 text-xs font-mono">D</div>
+                    
+                    <!-- Mission path -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M20,20 Q50,10 80,20 Q90,50 80,80 Q50,90 20,80 Q10,50 20,20" 
+                              fill="none" 
+                              stroke="#f97316" 
+                              stroke-width="1"
+                              stroke-dasharray="3,3"
+                        />
+                    </svg>
+                    
+                    <!-- Legend -->
+                    <div class="absolute bottom-2 left-2 text-xs text-neutral-400">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+                            <span>Alpha</span>
+                            <span class="w-2 h-2 bg-blue-500 rounded-full ml-2"></span>
+                            <span>Beta</span>
+                            <span class="w-2 h-2 bg-green-500 rounded-full ml-2"></span>
+                            <span>Gamma</span>
+                            <span class="w-2 h-2 bg-red-500 rounded-full ml-2"></span>
+                            <span>Delta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission Timeline -->
+        <div class="lg:col-span-4">
+            <div class="bg-neutral-900 border border-neutral-700 rounded-lg p-6">
+                <div class="pb-3">
+                    <h3 class="text-sm font-medium text-neutral-300 tracking-wider">MISSION TIMELINE</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div>
+                            <div class="text-white text-sm">Phase 1: Infiltration</div>
+                            <div class="text-neutral-400 text-xs">Completed - 14:00</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div>
+                            <div class="text-white text-sm">Phase 2: Reconnaissance</div>
+                            <div class="text-neutral-400 text-xs">Completed - 14:30</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0 animate-pulse"></div>
+                        <div>
+                            <div class="text-white text-sm">Phase 3: Execution</div>
+                            <div class="text-neutral-400 text-xs">In Progress</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-2 h-2 bg-neutral-600 rounded-full mt-2 flex-shrink-0"></div>
+                        <div>
+                            <div class="text-white text-sm">Phase 4: Extraction</div>
+                            <div class="text-neutral-400 text-xs">Pending</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-2 h-2 bg-neutral-600 rounded-full mt-2 flex-shrink-0"></div>
+                        <div>
+                            <div class="text-white text-sm">Phase 5: Debrief</div>
+                            <div class="text-neutral-400 text-xs">Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
